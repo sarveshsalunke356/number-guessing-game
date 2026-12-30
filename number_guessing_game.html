@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Number Guessing Game</title>
+
+  <style>
+    /* Page design */
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #e8f0fe;
+      text-align: center;
+    }
+
+    /* White box in the middle */
+    .game {
+      background-color: white;
+      width: 90%;
+      max-width: 350px;
+      margin: 50px auto;
+      padding: 20px;
+      border-radius: 10px;
+    }
+
+    /* Hide the round radio circles */
+    input {
+      display: none;
+    }
+
+    /* Make each label look like a button */
+    label {
+      display: inline-block;
+      width: 45px;
+      padding: 12px 0;
+      margin: 4px;
+      background-color: #ddd;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+   /* Change the colour of the clicked number*/
+    .low:checked + label  { background-color: orange; }
+    .high:checked + label { background-color: tomato; } 
+    .win:checked + label  { background-color: lightgreen; }
+
+    /* Hide all messages at the start */
+    .message {
+      display: none;
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    /* Show the matching message */
+    .low:checked ~ .low-msg   { display: block; color: darkorange; }
+    .high:checked ~ .high-msg { display: block; color: red; }
+    .win:checked ~ .win-msg   { display: block; color: green; }
+
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="game">
+    <h2>Number Guessing Game</h2>
+    <p>Guess the secret number between 1 and 10</p>
+
+    <form>
+      <!-- The secret number is 7 -->
+      <!-- class="low" means smaller than 7, "high" means bigger, "win" means correct -->
+      <input type="radio" name="guess" id="n1" class="low">  <label for="n1">1</label>
+      <input type="radio" name="guess" id="n2" class="low">  <label for="n2">2</label>
+      <input type="radio" name="guess" id="n3" class="low">  <label for="n3">3</label>
+      <input type="radio" name="guess" id="n4" class="low">  <label for="n4">4</label>
+      <input type="radio" name="guess" id="n5" class="low">  <label for="n5">5</label>
+      <input type="radio" name="guess" id="n6" class="win">  <label for="n6">6</label>
+      <input type="radio" name="guess" id="n7" class="high">  <label for="n7">7</label>
+      <input type="radio" name="guess" id="n8" class="high"> <label for="n8">8</label>
+      <input type="radio" name="guess" id="n9" class="high"> <label for="n9">9</label>
+      <input type="radio" name="guess" id="n10" class="high"><label for="n10">10</label>
+
+      <!-- Messages must come after the inputs -->
+      <p class="message low-msg">Too low! Try a bigger number.</p>
+      <p class="message high-msg">Too high! Try a smaller number.</p>
+      <p class="message win-msg">Correct! You win!</p>
+
+      <button type="reset">Play Again</button>
+    </form>
+  </div>
+
+</body>
+</html>
