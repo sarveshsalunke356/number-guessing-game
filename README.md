@@ -1,1 +1,1 @@
-# Quiz-game
+# number-guessing-game
